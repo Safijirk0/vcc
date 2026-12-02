@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>VCC — генератор кодов</title>
+<style>
+  :root {
+    --bg: #070b10;
+    --bg-2: #0b1118;
+    --surface: rgba(19, 27, 37, 0.88);
+    --surface-2: #121b24;
+    --line: rgba(130, 160, 190, 0.16);
+    --line-strong: rgba(130, 160, 190, 0.28);
+    --text: #eaf2f8;
+    --muted: #8ca0b4;
+    --dim: #5f7388;
+    --accent: #35e0a1;
+    --accent-2: #1cae7d;
+    --accent-dark: #04130d;
+    --danger: #ff5c6c;
+    --radius: 20px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 48px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 50% -15%, rgba(53, 224, 161, 0.14), transparent 65%),
+      radial-gradient(700px 500px at 100% 105%, rgba(92, 168, 255, 0.09), transparent 70%);
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 0 4px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .brand .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px rgba(53, 224, 161, 0.9);
+  }
+
+  .brand span.sub {
+    color: var(--dim);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .lang {
+    border: 1px solid var(--line-strong);
+    background: rgba(19, 27, 37, 0.7);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang:hover { color: var(--text); border-color: var(--accent); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+  }
+
+  .card + .card { margin-top: 14px; }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 5vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  input {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    color: var(--text);
+    padding: 0 12px;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(53, 224, 161, 0.12);
+  }
+
+  button.primary {
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+
+  button.primary:hover { background: #4aefb1; }
+  button.primary:active { transform: translateY(1px); }
+
+  .output {
+    margin-top: 20px;
+    display: grid;
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  .empty {
+    color: var(--dim);
+    font-size: 13px;
+    text-align: center;
+    padding: 18px 0;
+  }
+
+  .code-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 10px 10px 16px;
+  }
+
+  .code-row code {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: clamp(18px, 4.5vw, 24px);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .copy {
+    flex: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy:hover { color: var(--text); border-color: var(--accent); }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+
+  .hint {
+    margin: 14px 0 0;
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  ol code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--dim);
+    font-size: 11px;
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 18px 12px 36px; }
+    .card { padding: 18px; }
+    .controls { grid-template-columns: 1fr 1fr; }
+    button.primary { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="dot"></span> VCC <span class="sub">/ <span data-ru="генератор кодов" data-en="code generator">генератор кодов</span></span></div>
+    <button class="lang" id="lang" type="button">EN</button>
+  </header>
+
+  <section class="card">
+    <h1 data-ru="Новый код доступа" data-en="New access code">Новый код доступа</h1>
+    <p class="lead"
+       data-ru="Создаёт код для агента VCC. Всё считается локально в браузере — код никуда не отправляется."
+       data-en="Generates a code for the VCC agent. Everything runs locally in your browser — the code is never sent anywhere.">Создаёт код для агента VCC. Всё считается локально в браузере — код никуда не отправляется.</p>
+
+    <div class="controls">
+      <label>
+        <span data-ru="Длина кода" data-en="Code length">Длина кода</span>
+        <input id="length" type="number" min="6" max="32" value="8" inputmode="numeric">
+      </label>
+      <label>
+        <span data-ru="Сколько кодов" data-en="How many">Сколько кодов</span>
+        <input id="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+      </label>
+      <button class="primary" id="generate" type="button" data-ru="Сгенерировать" data-en="Generate">Сгенерировать</button>
+    </div>
+
+    <div class="output" id="output">
+      <div class="empty" data-ru="Нажмите «Сгенерировать»" data-en="Press “Generate”">Нажмите «Сгенерировать»</div>
+    </div>
+
+    <p class="hint"
+       data-ru="Алфавит без похожих символов: 0/O и 1/I/L. 8 символов = 40 бит энтропии."
+       data-en="The alphabet avoids look-alike characters: 0/O and 1/I/L. 8 characters = 40 bits of entropy.">Алфавит без похожих символов: 0/O и 1/I/L. 8 символов = 40 бит энтропии.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-ru="Как применить" data-en="How to apply">Как применить</h2>
+    <ol>
+      <li data-ru="Откройте agent\config.json на ПК." data-en="Open agent\config.json on the PC.">Откройте agent\config.json на ПК.</li>
+      <li data-ru="Вставьте код в поле token." data-en="Put the code into the token field.">Вставьте код в поле token.</li>
+      <li data-ru="Перезапустите агент и введите новый код в приложении." data-en="Restart the agent and enter the new code in the app.">Перезапустите агент и введите новый код в приложении.</li>
+    </ol>
+  </section>
+
+  <footer>VCC · <span data-ru="работает офлайн" data-en="works offline">работает офлайн</span></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var output = document.getElementById("output");
+  var lengthInput = document.getElementById("length");
+  var countInput = document.getElementById("count");
+  var generateButton = document.getElementById("generate");
+  var langButton = document.getElementById("lang");
+  var lang = "";
+
+  function randomCode(length) {
+    var bytes = new Uint8Array(length);
+    window.crypto.getRandomValues(bytes);
+    var code = "";
+    for (var i = 0; i < length; i++) {
+      code += alphabet[bytes[i] & 31];
+    }
+    return code;
+  }
+
+  function t(ru, en) {
+    return lang === "ru" ? ru : en;
+  }
+
+  function clamp(value, min, max, fallback) {
+    var number = parseInt(value, 10);
+    if (!isFinite(number)) return fallback;
+    return Math.min(max, Math.max(min, number));
+  }
+
+  function copyText(text, button) {
+    function done() {
+      var old = button.textContent;
+      button.textContent = t("Скопировано", "Copied");
+      button.classList.add("done");
+      window.setTimeout(function () {
+        button.textContent = old;
+        button.classList.remove("done");
+      }, 1200);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        fallbackCopy(text, done);
+      });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (ignored) {
+      window.prompt(t("Скопируйте код:", "Copy the code:"), text);
+    }
+    document.body.removeChild(area);
+  }
+
+  function generate() {
+    var length = clamp(lengthInput.value, 6, 32, 8);
+    var count = clamp(countInput.value, 1, 20, 1);
+    lengthInput.value = String(length);
+    countInput.value = String(count);
+
+    output.textContent = "";
+    for (var i = 0; i < count; i++) {
+      var code = randomCode(length);
+      var row = document.createElement("div");
+      row.className = "code-row";
+
+      var text = document.createElement("code");
+      text.textContent = code;
+
+      var button = document.createElement("button");
+      button.className = "copy";
+      button.type = "button";
+      button.textContent = t("Копировать", "Copy");
+      button.addEventListener("click", function () {
+        copyText(this.getAttribute("data-code"), this);
+      });
+      button.setAttribute("data-code", code);
+
+      row.appendChild(text);
+      row.appendChild(button);
+      output.appendChild(row);
+    }
+  }
+
+  function applyLanguage(next) {
+    lang = next === "ru" ? "ru" : "en";
+    document.documentElement.lang = lang;
+    langButton.textContent = lang === "ru" ? "EN" : "RU";
+    var nodes = document.querySelectorAll("[data-ru][data-en]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = nodes[i].getAttribute("data-" + lang);
+    }
+    var copies = document.querySelectorAll(".copy");
+    for (var j = 0; j < copies.length; j++) {
+      if (!copies[j].classList.contains("done")) {
+        copies[j].textContent = t("Копировать", "Copy");
+      }
+    }
+    try { localStorage.setItem("vcc-gen-lang", lang); } catch (ignored) {}
+  }
+
+  var saved = "";
+  try { saved = localStorage.getItem("vcc-gen-lang") || ""; } catch (ignored) {}
+  applyLanguage(saved || ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en"));
+
+  langButton.addEventListener("click", function () {
+    applyLanguage(lang === "ru" ? "en" : "ru");
+  });
+  generateButton.addEventListener("click", generate);
+  lengthInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") generate();
+  });
+  countInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") generate();
+  });
+
+  if (!window.crypto || !window.crypto.getRandomValues) {
+    output.innerHTML = '<div class="empty">Web Crypto is not available. Use a modern browser.</div>';
+    generateButton.disabled = true;
+  }
+})();
+</script>
+</body>
+</html>

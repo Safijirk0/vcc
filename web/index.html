@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="VCC — пульт управления компьютером с телефона">
+  <title>VCC — Virtual Computer Controller</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 3v9"/>
+            <path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>VCC</h1>
+          <p>Virtual Computer Controller</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnSettings" aria-label="Настройки подключения" title="Настройки">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.73 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="status-card" id="statusCard" aria-live="polite">
+      <div class="status-row">
+        <span class="dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Проверка связи…</span>
+        <span class="latency" id="latencyText"></span>
+      </div>
+      <div class="host" id="hostText">—</div>
+      <div class="meta" id="metaText"></div>
+    </section>
+
+    <section class="power-wrap">
+      <div class="power-ring" id="powerRing">
+        <button class="power-btn" id="btnPower" aria-label="Включить или выключить компьютер">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3v9"/>
+            <path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>
+          </svg>
+        </button>
+      </div>
+      <h2 class="power-label" id="powerLabel">Подключение…</h2>
+      <p class="power-hint" id="powerHint">Проверяем связь с агентом VCC</p>
+    </section>
+
+    <section class="pending-card hidden" id="pendingCard">
+      <div class="pending-info">
+        <strong id="pendingTitle">Выключение</strong>
+        <span id="pendingText"></span>
+      </div>
+      <button class="btn ghost small" id="btnCancel">Отменить</button>
+    </section>
+
+    <section class="actions" aria-label="Дополнительные команды">
+      <button class="action" id="btnRestart" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+        </svg>
+        <span>Перезагрузка</span>
+      </button>
+      <button class="action" id="btnSleep" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.34 2.02C6.59 1.93 2 6.48 2 12.17c0 5.61 4.55 10.16 10.16 10.16 3.71 0 6.94-2 8.75-5.02-.68.19-1.39.29-2.13.29-4.42 0-8-3.58-8-8 0-2.64 1.28-4.98 3.26-6.44-.57-.08-1.14-.12-1.7-.14z"/>
+        </svg>
+        <span>Сон</span>
+      </button>
+      <button class="action" id="btnLock" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V6zm2 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+        </svg>
+        <span>Блокировка</span>
+      </button>
+    </section>
+
+    <p class="note">
+      Включение выключенного ПК доступно в Android-приложении VCC по технологии
+      Wake-on-LAN. Браузер не умеет отправлять магические пакеты.
+    </p>
+
+    <footer class="footer">
+      <span id="versionText">VCC</span>
+      <button class="link-btn hidden" id="btnInstall">Установить приложение</button>
+    </footer>
+  </main>
+
+  <div class="overlay hidden" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="settingsTitle">Подключение</h3>
+        <button class="icon-btn small" id="btnCloseSettings" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="sheet-sub">
+        Код доступа находится в файле <code>agent\pairing.txt</code> на компьютере.
+        Адрес агента: <span id="agentAddress" class="mono">—</span>
+      </p>
+      <label class="field-label" for="tokenInput">Код доступа</label>
+      <input class="field mono" id="tokenInput" type="text" inputmode="text"
+             autocomplete="off" autocapitalize="characters" spellcheck="false"
+             maxlength="32" placeholder="Например, K7M2QX9P">
+      <p class="field-hint">8 символов, регистр не важен.</p>
+      <p class="test-result" id="testResult"></p>
+      <div class="sheet-actions">
+        <button class="btn ghost" id="btnTest">Проверить</button>
+        <button class="btn primary" id="btnSaveToken">Сохранить</button>
+      </div>
+      <p class="sheet-foot">
+        Компьютер и телефон должны быть в одной сети. Если агент не отвечает,
+        проверьте, что он запущен и Windows Firewall разрешает порт 8765.
+      </p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="sheet">
+      <h3 id="confirmTitle">Подтверждение</h3>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="sheet-actions">
+        <button class="btn ghost" id="btnConfirmNo">Отмена</button>
+        <button class="btn danger" id="btnConfirmYes">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

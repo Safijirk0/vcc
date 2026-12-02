@@ -1,0 +1,23 @@
+# Local agent state and secrets
+agent/config.json
+agent/pairing.txt
+agent/vcc-agent.log
+agent/*.log
+
+# Android build outputs and signing keys
+android/build/
+android/VCC.apk
+android/VCC.apk.sha256
+android/vcc.keystore
+android/*.idsig
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp

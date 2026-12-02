@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VCC</string>
+    <string name="brand_subtitle">Virtual Computer Controller</string>
+    <string name="version_text">VCC 1.1.0</string>
+    <string name="version_agent">VCC Agent %1$s</string>
+
+    <string name="status_checking">Checking connection…</string>
+    <string name="status_online">PC online</string>
+    <string name="status_offline">PC offline</string>
+    <string name="status_not_configured">Not configured</string>
+    <string name="status_waking">PC is waking…</string>
+
+    <string name="host_not_configured">Tap to set the address and code</string>
+    <string name="meta_not_configured">The computer and phone must be on the same network</string>
+    <string name="meta_offline">Check that the PC is on and the VCC agent is running</string>
+    <string name="meta_waking">Wake-on-LAN signal sent. Waiting up to 60 seconds</string>
+    <string name="latency_ms">%1$d ms</string>
+    <string name="uptime_prefix">up %1$s</string>
+    <string name="uptime_days_hours">%1$d d %2$d h</string>
+    <string name="uptime_hours_minutes">%1$d h %2$d min</string>
+    <string name="uptime_minutes">%1$d min</string>
+    <string name="pc_fallback">PC</string>
+
+    <string name="power_on">Turn on</string>
+    <string name="power_off">Turn off</string>
+    <string name="power_setup">Set up</string>
+    <string name="power_waking">Waking…</string>
+    <string name="hint_not_configured">Enter the PC address and access code</string>
+    <string name="hint_online">Tap to shut down the PC · %1$d s delay</string>
+    <string name="hint_offline">The PC is off or unreachable</string>
+    <string name="hint_wake">Send a Wake-on-LAN signal</string>
+    <string name="hint_no_mac">Set the MAC address in settings</string>
+    <string name="hint_waking">Usually the PC boots in 10–30 seconds</string>
+
+    <string name="action_shutdown">Shut down</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_sleep">Sleep</string>
+    <string name="action_lock">Lock</string>
+    <string name="action_screen">Screen</string>
+    <string name="hint_screen">View the PC screen</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="cancel">Cancel</string>
+    <string name="pending_seconds">in %1$d s</string>
+    <string name="pending_now">now</string>
+    <string name="command_sent">Command sent</string>
+    <string name="command_shutdown_sent">Shutdown scheduled</string>
+    <string name="command_restart_sent">Restart scheduled</string>
+    <string name="command_sleep_sent">Sleep command sent</string>
+    <string name="command_lock_sent">PC locked</string>
+    <string name="command_cancelled">Action cancelled</string>
+
+    <string name="confirm_shutdown_title">Shut down the computer?</string>
+    <string name="confirm_shutdown_msg">The command will run in %1$d seconds. You can cancel the shutdown.</string>
+    <string name="confirm_restart_title">Restart the computer?</string>
+    <string name="confirm_restart_msg">All programs will be closed. The restart starts after a delay and can be cancelled.</string>
+    <string name="confirm_sleep_title">Put the PC to sleep?</string>
+    <string name="confirm_sleep_msg">The computer will go to sleep (or hibernate on some PCs). Wake it with the power button or Wake-on-LAN.</string>
+    <string name="confirm_lock_title">Lock the computer?</string>
+    <string name="confirm_lock_msg">The Windows session will be locked. Applications will keep running.</string>
+
+    <string name="wake_sent">Wake-on-LAN signal sent</string>
+    <string name="wake_already_sent">The signal has already been sent. Wait up to 60 seconds.</string>
+    <string name="wake_success">PC is on</string>
+    <string name="wake_timeout">The PC did not respond. Check Wake-on-LAN in BIOS and network settings.</string>
+    <string name="wake_failed">Could not send the signal: %1$s</string>
+    <string name="mac_needed_title">MAC address required</string>
+    <string name="mac_needed_msg">Set the PC network adapter MAC address in settings. You can get it automatically: enter the address and code, then tap “Test connection”.</string>
+
+    <string name="settings">Settings</string>
+    <string name="settings_title">Connection</string>
+    <string name="settings_hint">The address and access code are in agent\\pairing.txt on the computer. The phone and PC must be on the same network.</string>
+    <string name="label_host">PC IP address or hostname</string>
+    <string name="hint_host">192.168.1.100</string>
+    <string name="label_port">Port</string>
+    <string name="hint_port">8765</string>
+    <string name="label_token">Access code</string>
+    <string name="hint_token">8 characters from pairing.txt</string>
+    <string name="label_mac">MAC address for wake</string>
+    <string name="hint_mac">AA:BB:CC:DD:EE:FF</string>
+    <string name="label_language">Language</string>
+    <string name="label_broadcast">Broadcast (optional)</string>
+    <string name="hint_broadcast">Auto: 255.255.255.255</string>
+    <string name="btn_discover">Find PC on network</string>
+    <string name="btn_test">Test connection</string>
+    <string name="btn_save">Save</string>
+    <string name="discovering">Searching…</string>
+    <string name="discovery_wait">Looking for the VCC agent on the local network…</string>
+    <string name="discovery_not_found">PC not found. Check that the agent is running and the phone is on the same Wi-Fi network.</string>
+    <string name="discovery_found">Found PC: %1$s. Enter the access code and tap “Test connection”.</string>
+    <string name="testing">Testing…</string>
+    <string name="testing_wait">Connecting to the agent…</string>
+    <string name="test_ok">Connected: %1$s</string>
+    <string name="err_host">Enter a valid IP address or PC hostname.</string>
+    <string name="err_port">The port must be between 1 and 65535.</string>
+    <string name="err_token">The access code is too short. Check pairing.txt.</string>
+    <string name="err_mac">The MAC address must be in the format AA:BB:CC:DD:EE:FF.</string>
+    <string name="err_broadcast">Broadcast must be an IPv4 address, for example 192.168.1.255.</string>
+    <string name="saved">Settings saved</string>
+    <string name="help_settings">The MAC address is filled in automatically after a connection test. To wake a powered-off PC, use an Ethernet cable and enable Wake-on-LAN in BIOS.</string>
+
+    <string name="note">Waking a powered-off PC uses Wake-on-LAN. An Ethernet cable, WoL enabled in BIOS, and setup-wol.ps1 on the PC are required. Shutdown and other commands work over the local network.</string>
+
+    <string name="back">Back</string>
+    <string name="language_system">System</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+
+    <string name="screenshot_title">PC screen</string>
+    <string name="screenshot_loading">Loading screenshot…</string>
+    <string name="screenshot_updated">Updated at %1$s</string>
+    <string name="screenshot_refresh">Refresh</string>
+    <string name="screenshot_hint">If the PC is locked, Windows may show a black screen.</string>
+    <string name="screenshot_error">Could not get the screenshot: %1$s</string>
+    <string name="screenshot_disabled">Screenshots are disabled in the agent settings.</string>
+    <string name="screenshot_unsupported">The agent does not support screenshots. Update the agent on the PC.</string>
+    <string name="screenshot_decode_error">Could not display the screenshot.</string>
+
+    <string name="err_auth">Invalid access code.</string>
+    <string name="err_rate">Too many attempts. Wait a minute.</string>
+    <string name="err_network">No connection to the VCC agent. Check that the PC is on and the agent is running.</string>
+    <string name="err_server">The agent could not complete the command.</string>
+    <string name="err_bad_request">The agent rejected the command.</string>
+    <string name="err_forbidden">This action is disabled on the PC.</string>
+    <string name="err_not_found">The agent did not find this action.</string>
+    <string name="err_conflict">Nothing to cancel.</string>
+    <string name="err_unknown">Agent error.</string>
+</resources>

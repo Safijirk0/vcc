@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VCC</string>
+    <string name="brand_subtitle">Virtual Computer Controller</string>
+    <string name="version_text">VCC 1.1.0</string>
+    <string name="version_agent">VCC Agent %1$s</string>
+
+    <string name="status_checking">Проверка связи…</string>
+    <string name="status_online">ПК в сети</string>
+    <string name="status_offline">ПК не в сети</string>
+    <string name="status_not_configured">Не настроено</string>
+    <string name="status_waking">ПК просыпается…</string>
+
+    <string name="host_not_configured">Нажмите, чтобы указать адрес и код</string>
+    <string name="meta_not_configured">Компьютер и телефон должны быть в одной сети</string>
+    <string name="meta_offline">Проверьте, что ПК включён и агент VCC запущен</string>
+    <string name="meta_waking">Сигнал Wake-on-LAN отправлен. Ожидание до 60 секунд</string>
+    <string name="latency_ms">%1$d мс</string>
+    <string name="uptime_prefix">работает %1$s</string>
+    <string name="uptime_days_hours">%1$d д %2$d ч</string>
+    <string name="uptime_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="uptime_minutes">%1$d мин</string>
+    <string name="pc_fallback">ПК</string>
+
+    <string name="power_on">Включить</string>
+    <string name="power_off">Выключить</string>
+    <string name="power_setup">Настроить</string>
+    <string name="power_waking">Пробуждение…</string>
+    <string name="hint_not_configured">Укажите адрес ПК и код доступа</string>
+    <string name="hint_online">Нажмите, чтобы выключить ПК · задержка %1$d с</string>
+    <string name="hint_offline">ПК выключен или недоступен</string>
+    <string name="hint_wake">Отправить сигнал Wake-on-LAN</string>
+    <string name="hint_no_mac">Укажите MAC-адрес в настройках</string>
+    <string name="hint_waking">Обычно ПК включается за 10–30 секунд</string>
+
+    <string name="action_shutdown">Выключение</string>
+    <string name="action_restart">Перезагрузка</string>
+    <string name="action_sleep">Сон</string>
+    <string name="action_lock">Блокировка</string>
+    <string name="action_screen">Экран</string>
+    <string name="hint_screen">Снимок экрана ПК</string>
+    <string name="action_cancel">Отменить</string>
+    <string name="cancel">Отмена</string>
+    <string name="pending_seconds">через %1$d с</string>
+    <string name="pending_now">сейчас</string>
+    <string name="command_sent">Команда отправлена</string>
+    <string name="command_shutdown_sent">Выключение запланировано</string>
+    <string name="command_restart_sent">Перезагрузка запланирована</string>
+    <string name="command_sleep_sent">Команда «Сон» отправлена</string>
+    <string name="command_lock_sent">ПК заблокирован</string>
+    <string name="command_cancelled">Действие отменено</string>
+
+    <string name="confirm_shutdown_title">Выключить компьютер?</string>
+    <string name="confirm_shutdown_msg">Команда будет выполнена через %1$d секунд. Выключение можно отменить.</string>
+    <string name="confirm_restart_title">Перезагрузить компьютер?</string>
+    <string name="confirm_restart_msg">Все программы будут закрыты. Перезагрузка начнётся с задержкой, её можно отменить.</string>
+    <string name="confirm_sleep_title">Перевести ПК в сон?</string>
+    <string name="confirm_sleep_msg">Компьютер перейдёт в сон (на некоторых ПК — в гибернацию). Разбудить его можно кнопкой питания или через Wake-on-LAN.</string>
+    <string name="confirm_lock_title">Заблокировать компьютер?</string>
+    <string name="confirm_lock_msg">Сеанс Windows будет заблокирован. Приложения продолжат работать.</string>
+
+    <string name="wake_sent">Сигнал Wake-on-LAN отправлен</string>
+    <string name="wake_already_sent">Сигнал уже отправлен. Подождите до 60 секунд.</string>
+    <string name="wake_success">ПК включён</string>
+    <string name="wake_timeout">ПК не ответил. Проверьте Wake-on-LAN в BIOS и настройки сети.</string>
+    <string name="wake_failed">Не удалось отправить сигнал: %1$s</string>
+    <string name="mac_needed_title">Нужен MAC-адрес</string>
+    <string name="mac_needed_msg">Укажите MAC-адрес сетевой карты ПК в настройках. Его можно получить автоматически: заполните адрес и код, затем нажмите «Проверить связь».</string>
+
+    <string name="settings">Настройки</string>
+    <string name="settings_title">Подключение</string>
+    <string name="settings_hint">Адрес и код доступа есть в файле agent\\pairing.txt на компьютере. Телефон и ПК должны быть в одной сети.</string>
+    <string name="label_host">IP-адрес или имя ПК</string>
+    <string name="hint_host">192.168.1.100</string>
+    <string name="label_port">Порт</string>
+    <string name="hint_port">8765</string>
+    <string name="label_token">Код доступа</string>
+    <string name="hint_token">8 символов из pairing.txt</string>
+    <string name="label_mac">MAC-адрес для включения</string>
+    <string name="hint_mac">AA:BB:CC:DD:EE:FF</string>
+    <string name="label_language">Язык</string>
+    <string name="label_broadcast">Broadcast (необязательно)</string>
+    <string name="hint_broadcast">Авто: 255.255.255.255</string>
+    <string name="btn_discover">Найти ПК в сети</string>
+    <string name="btn_test">Проверить связь</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="discovering">Ищу ПК…</string>
+    <string name="discovery_wait">Ищу агент VCC в локальной сети…</string>
+    <string name="discovery_not_found">ПК не найден. Проверьте, что агент запущен, а телефон в той же Wi-Fi сети.</string>
+    <string name="discovery_found">Найден ПК: %1$s. Введите код доступа и нажмите «Проверить связь».</string>
+    <string name="testing">Проверяю…</string>
+    <string name="testing_wait">Подключаюсь к агенту…</string>
+    <string name="test_ok">Связь есть: %1$s</string>
+    <string name="err_host">Введите корректный IP-адрес или имя ПК.</string>
+    <string name="err_port">Порт должен быть от 1 до 65535.</string>
+    <string name="err_token">Код доступа слишком короткий. Посмотрите pairing.txt.</string>
+    <string name="err_mac">MAC-адрес должен быть в формате AA:BB:CC:DD:EE:FF.</string>
+    <string name="err_broadcast">Broadcast должен быть IPv4-адресом, например 192.168.1.255.</string>
+    <string name="saved">Настройки сохранены</string>
+    <string name="help_settings">MAC подставится автоматически после проверки связи. Для включения выключенного ПК нужен кабель Ethernet и включённый Wake-on-LAN в BIOS.</string>
+
+    <string name="note">Включение выключенного ПК работает по Wake-on-LAN. Нужен кабель Ethernet, включённый WoL в BIOS и скрипт setup-wol.ps1 на ПК. Выключение и остальные команды работают по локальной сети.</string>
+
+    <string name="back">Назад</string>
+    <string name="language_system">Системный</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+
+    <string name="screenshot_title">Экран ПК</string>
+    <string name="screenshot_loading">Загружаю снимок экрана…</string>
+    <string name="screenshot_updated">Обновлено в %1$s</string>
+    <string name="screenshot_refresh">Обновить</string>
+    <string name="screenshot_hint">Если ПК заблокирован, Windows может показать чёрный экран.</string>
+    <string name="screenshot_error">Не удалось получить снимок: %1$s</string>
+    <string name="screenshot_disabled">Снимок экрана отключён в настройках агента.</string>
+    <string name="screenshot_unsupported">Агент не поддерживает снимки экрана. Обновите агент на ПК.</string>
+    <string name="screenshot_decode_error">Не удалось показать снимок экрана.</string>
+
+    <string name="err_auth">Неверный код доступа.</string>
+    <string name="err_rate">Слишком много попыток. Подождите минуту.</string>
+    <string name="err_network">Нет связи с агентом VCC. Проверьте, что ПК включён и агент запущен.</string>
+    <string name="err_server">Агент не смог выполнить команду.</string>
+    <string name="err_bad_request">Агент отклонил команду.</string>
+    <string name="err_forbidden">Действие отключено на ПК.</string>
+    <string name="err_not_found">Агент не нашёл действие.</string>
+    <string name="err_conflict">Нечего отменять.</string>
+    <string name="err_unknown">Ошибка агента.</string>
+</resources>
